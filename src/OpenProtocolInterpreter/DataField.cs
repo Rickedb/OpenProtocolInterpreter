@@ -159,7 +159,7 @@ namespace OpenProtocolInterpreter
         {
             return new DataField<decimal>(field, index, size, '0', PaddingOrientation.LeftPadded, hasPrefix)
             {
-                DefaultConverter = OpenProtocolConvert.TruncatedDecimalToString,
+                DefaultConverter = (paddingChar, s, o, v) => OpenProtocolConvert.TruncatedDecimalToString(paddingChar, s, o, v, decimalPoints),
                 DefaultParser = (str) => OpenProtocolConvert.ToTruncatedDecimal(str, decimalPoints)
             };
         }

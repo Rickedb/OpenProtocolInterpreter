@@ -98,7 +98,7 @@ namespace OpenProtocolInterpreter.Communication
         [BooleanDataFieldDefinition(revision: 8, field: 18, Index = 224)]
         public bool OptionalToolLockAtDisconnection { get; set; }
 
-        [DecimalDataFieldDefinition(revision: 8, field: 19, Index = 227, Size = 1)]
+        [TruncatedDecimalDataFieldDefinition(revision: 8, field: 19, Index = 227, Size = 4, DecimalPoints = 1)]
         public decimal OptionalEarlyLock { get; set; }
 
         public Mid0002() : this(DEFAULT_REVISION)
