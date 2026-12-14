@@ -432,5 +432,36 @@ namespace MIDTesters.Communication
                 OptionalKeepAlive = true
             });
         }
+
+        // Built from the specification (R 2.20.1, tables 17-20; 233 bytes, early lock "0025" = 2.5 s), not captured from a controller.
+        private const string Mid0002Revision8Package = "02330002008         010001020103Controller               04ACT05" +
+            "2.20.1             06" + "1.0                07" + "1.0                08RBU                     09" +
+            "0123456789" + "10001" + "11001" + "120" + "130" + "140000000001" + "15Station                  16" + "1" + "170" + "181" + "190025";
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ASCII")]
+        public void Mid0002Revision8()
+        {
+            var mid = _midInterpreter.Parse<Mid0002>(Mid0002Revision8Package);
+
+            Assert.AreEqual(233, Mid0002Revision8Package.Length);
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(2.5m, mid.OptionalEarlyLock);
+            AssertEqualPackages(Mid0002Revision8Package, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ByteArray")]
+        public void Mid0002ByteRevision8()
+        {
+            byte[] bytes = GetAsciiBytes(Mid0002Revision8Package);
+            var mid = _midInterpreter.Parse<Mid0002>(bytes);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(2.5m, mid.OptionalEarlyLock);
+            AssertEqualPackages(bytes, mid);
+        }
     }
 }

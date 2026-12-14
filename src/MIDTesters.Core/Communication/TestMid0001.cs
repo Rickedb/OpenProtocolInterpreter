@@ -73,5 +73,75 @@ namespace MIDTesters.Communication
                 OptionalKeepAlive = true
             });
         }
+
+        // Packages below are built from the specification (R 2.20.1, table 12), not captured from a controller.
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ASCII")]
+        public void Mid0001Revision8()
+        {
+            var package = "00320001008         011021030025";
+            var mid = _midInterpreter.Parse<Mid0001>(package);
+
+            Assert.IsTrue(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(2.5m, mid.OptionalEarlyLock);
+            AssertEqualPackages(package, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ByteArray")]
+        public void Mid0001ByteRevision8()
+        {
+            var package = "00320001008         011021030025";
+            byte[] bytes = GetAsciiBytes(package);
+            var mid = _midInterpreter.Parse<Mid0001>(bytes);
+
+            Assert.IsTrue(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(2.5m, mid.OptionalEarlyLock);
+            AssertEqualPackages(bytes, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ASCII")]
+        public void Mid0001Revision8NotUsed()
+        {
+            var package = "00320001008         010020030000";
+            var mid = _midInterpreter.Parse<Mid0001>(package);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsFalse(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(0m, mid.OptionalEarlyLock);
+            AssertEqualPackages(package, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 7"), TestCategory("ASCII")]
+        public void Mid0001Revision7KeepAliveFalse()
+        {
+            var package = "00230001007         010";
+            var mid = _midInterpreter.Parse<Mid0001>(package);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            AssertEqualPackages(package, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("Pack")]
+        public void Mid0001PackRevision8()
+        {
+            AssertBuildAndParse("00320001008         011021030025", new Mid0001(8)
+            {
+                OptionalKeepAlive = true,
+                OptionalToolLockAtDisconnection = true,
+                OptionalEarlyLock = 2.5m
+            });
+            AssertBuildAndParse("00320001008         011021030125", new Mid0001(8)
+            {
+                OptionalKeepAlive = true,
+                OptionalToolLockAtDisconnection = true,
+                OptionalEarlyLock = 12.5m
+            });
+        }
     }
 }
