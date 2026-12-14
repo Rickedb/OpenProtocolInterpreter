@@ -30,7 +30,12 @@ namespace OpenProtocolInterpreter.ApplicationSelector
         public int DeviceId { get; set; }
 
         [EnumCollectionDefinition<LightCommand>(revision: 1, field: 2, Index = 24, Size = 8)]
-        public List<LightCommand> GreenLights { get; set; }
+        public List<LightCommand> GreenLights
+        {
+            get => _greenLights;
+            set => _greenLights = value ?? [];
+        }
+        private List<LightCommand> _greenLights = [];
 
         public Mid0254() : this(new Header()
         {
@@ -43,7 +48,6 @@ namespace OpenProtocolInterpreter.ApplicationSelector
 
         public Mid0254(Header header) : base(header)
         {
-            GreenLights ??= [];
         }
     }
 }
