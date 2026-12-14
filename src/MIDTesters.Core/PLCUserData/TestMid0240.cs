@@ -52,5 +52,26 @@ namespace MIDTesters.PLCUserData
                 UserData = "My identifier less than 200"
             }, true);
         }
+
+        [TestMethod]
+        [TestCategory("Revision 1"), TestCategory("Pack")]
+        public void Mid0240PackNullUserData()
+        {
+            string package = "00200240001         ";
+
+            var mid = new Mid0240() {  UserData = null };
+            Assert.AreEqual(package, mid.Pack());
+            Assert.AreEqual(package.Length, mid.Header.Length);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 1"), TestCategory("Pack")]
+        public void Mid0240PackBytesNullUserData()
+        {
+            string package = "00200240001         ";
+
+            var mid = new Mid0240() {  UserData = null };
+            CollectionAssert.AreEqual(GetAsciiBytes(package), mid.PackBytes());
+        }
     }
 }
