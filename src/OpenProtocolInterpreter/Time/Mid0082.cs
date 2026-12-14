@@ -6,9 +6,9 @@ namespace OpenProtocolInterpreter.Time
     /// Set Time
     /// <para>Set the time in the controller.</para>
     /// <para>Message sent by: Integrator</para>
-    /// <para>Answer: None</para>
+    /// <para>Answer: <see cref="Communication.Mid0005"/> Command accepted</para>
     /// </summary>
-    public class Mid0082 : Mid, ITime, IIntegrator
+    public class Mid0082 : Mid, ITime, IIntegrator, IAcceptableCommand
     {
         public const int MID = 82;
 

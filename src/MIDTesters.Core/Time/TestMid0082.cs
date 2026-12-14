@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenProtocolInterpreter;
 using OpenProtocolInterpreter.Time;
 using System;
 
@@ -41,6 +42,16 @@ namespace MIDTesters.Time
             {
                 Time = new DateTime(2017, 12, 1, 20, 12, 45)
             }, true);
+        }
+
+        [TestMethod]
+        public void Mid0082IsAnsweredByMid0005()
+        {
+            var mid = new Mid0082() { Time = new DateTime(2017, 12, 1, 20, 12, 45) };
+
+            Assert.IsInstanceOfType<IAcceptableCommand>(mid);
+            var mid0005 = mid.GetAcceptCommand();
+            Assert.AreEqual(Mid0082.MID, mid0005.MidAccepted);
         }
     }
 }
