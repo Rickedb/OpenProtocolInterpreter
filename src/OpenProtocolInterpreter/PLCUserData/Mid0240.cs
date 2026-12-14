@@ -29,6 +29,8 @@ namespace OpenProtocolInterpreter.PLCUserData
 
         public override string Pack()
         {
+            UserData ??= string.Empty;
+
             if (UserData.Length > 200)
             {
                 UserData = UserData.SafeSubstring(0, 200);

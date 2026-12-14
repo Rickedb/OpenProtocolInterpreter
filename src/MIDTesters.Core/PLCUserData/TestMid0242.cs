@@ -44,5 +44,15 @@ namespace MIDTesters.PLCUserData
                 UserData = "My identifier less than"
             }, true);
         }
+
+        [TestMethod]
+        [TestCategory("Revision 1"), TestCategory("Pack")]
+        public void Mid0242PackShouldHandleNullUserData()
+        {
+            var mid = new Mid0242();
+            Assert.IsNull(mid.UserData);
+
+            AssertPackedFromProperties("00200242001         ", mid);
+        }
     }
 }
