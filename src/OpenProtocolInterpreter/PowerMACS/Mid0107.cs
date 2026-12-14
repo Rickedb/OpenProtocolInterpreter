@@ -152,7 +152,7 @@ namespace OpenProtocolInterpreter.PowerMACS
                     break;
                 case 15 when dataField is DataField<List<SpecialValue>>: //SpecialValues
                     if (Header.Revision > 3)
-                        dataField.Size = Header.Length - GetField(revision: 4, field: 16).TotalSize - 2;
+                        dataField.Size = Header.Length - dataField.Index - GetField(revision: 4, field: 16).TotalSize - 2;
                     else
                         dataField.Size = Header.Length - dataField.Index - 2;
 
@@ -169,7 +169,10 @@ namespace OpenProtocolInterpreter.PowerMACS
             var previousField = default(DataField);
             for (int i = 1; i <= Header.StandardizedRevision; i++)
             {
-                foreach (var dataField in RevisionsByFields[i])
+                if (!RevisionsByFields.TryGetValue(i, out var fields))
+                    continue;
+
+                foreach (var dataField in fields)
                 {
                     if (previousField != null && dataField.Index == 0)
                     {
