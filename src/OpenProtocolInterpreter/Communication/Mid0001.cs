@@ -15,13 +15,13 @@ namespace OpenProtocolInterpreter.Communication
 
         public IEnumerable<Error> DocumentedPossibleErrors => new Error[] { Error.ClientAlreadyConnected, Error.MidRevisionUnsupported };
 
-        [BooleanDataFieldDefinition(revision: 7, field: 1)]
+        [BooleanDataFieldDefinition(revision: 7, field: 1, Index = 20)]
         public bool OptionalKeepAlive { get; set; }
 
-        [BooleanDataFieldDefinition(revision: 8, field: 2)]
+        [BooleanDataFieldDefinition(revision: 8, field: 2, Index = 23)]
         public bool OptionalToolLockAtDisconnection { get; set; }
 
-        [DecimalDataFieldDefinition(revision: 8, field: 3, Size = 4)]
+        [TruncatedDecimalDataFieldDefinition(revision: 8, field: 3, Index = 26, Size = 4, DecimalPoints = 1)]
         public decimal OptionalEarlyLock { get; set; }
 
         public Mid0001() : this(DEFAULT_REVISION)
