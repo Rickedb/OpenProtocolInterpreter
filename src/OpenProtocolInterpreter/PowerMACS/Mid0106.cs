@@ -114,8 +114,8 @@ namespace OpenProtocolInterpreter.PowerMACS
         {
             NumberOfBolts = BoltsData.Count;
             TotalSpecialValues = SpecialValues.Count;
-            GetField(nameof(BoltsData)).Size = NumberOfBolts * 67;
-            GetField(nameof(SpecialValues)).Size = 2 + SpecialValues.Sum(x => x.TotalFieldLength);
+            GetField(revision: 1, field: 13).Size = NumberOfBolts * 67;
+            GetField(revision: 1, field: 23).Size = 2 + SpecialValues.Sum(x => x.TotalFieldLength);
             return base.Pack();
         }
 
@@ -124,7 +124,7 @@ namespace OpenProtocolInterpreter.PowerMACS
             if (dataField.Field == 23)
             {
                 if (Header.Revision > 3)
-                    dataField.Size = Header.Length - GetField(revision: 4, field: 4).TotalSize - 2;
+                    dataField.Size = Header.Length - dataField.Index - GetField(revision: 4, field: 24).TotalSize - 2;
                 else
                     dataField.Size = Header.Length - dataField.Index - 2;
 
@@ -152,7 +152,10 @@ namespace OpenProtocolInterpreter.PowerMACS
             var previousField = default(DataField);
             for (int i = 1; i <= Header.StandardizedRevision; i++)
             {
-                foreach (var dataField in RevisionsByFields[i])
+                if (!RevisionsByFields.TryGetValue(i, out var fields))
+                    continue;
+
+                foreach (var dataField in fields)
                 {
                     if (previousField != null && dataField.Index == 0)
                     {
