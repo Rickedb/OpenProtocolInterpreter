@@ -33,8 +33,10 @@ namespace OpenProtocolInterpreter.ParameterSet
 
         public override Mid Parse(ReadOnlySpan<char> package)
         {
+            Header = ProcessHeader(package);
             GetField(nameof(Password)).Size = Header.Length - Header.DefaultSize;
-            return base.Parse(package);
+            ProcessDataFields(package);
+            return this;
         }
     }
 }
