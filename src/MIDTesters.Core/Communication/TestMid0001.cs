@@ -143,5 +143,40 @@ namespace MIDTesters.Communication
                 OptionalEarlyLock = 12.5m
             });
         }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ByteArray")]
+        public void Mid0001ByteRevision8EarlyLockZeroed()
+        {
+            var package = "00320001008         010020030000";
+            byte[] bytes = GetAsciiBytes(package);
+            var mid = _midInterpreter.Parse<Mid0001>(bytes);
+
+            Assert.AreEqual(0m, mid.OptionalEarlyLock);
+            AssertEqualPackages(bytes, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ASCII")]
+        public void Mid0001Revision8EarlyLockBlank()
+        {
+            var package = "00320001008         01002003    ";
+            var mid = _midInterpreter.Parse<Mid0001>(package);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsFalse(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(0m, mid.OptionalEarlyLock);
+            // A blank field is packed back as zeroes, so the round trip is not byte-identical.
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("Pack")]
+        public void Mid0001PackRevision8EarlyLockZeroed()
+        {
+            AssertBuildAndParse("00320001008         010020030000", new Mid0001(8)
+            {
+                OptionalEarlyLock = 0m
+            });
+        }
     }
 }

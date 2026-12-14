@@ -461,5 +461,59 @@ namespace MIDTesters.Communication
             Assert.AreEqual(2.5m, mid.OptionalEarlyLock);
             AssertEqualPackages(bytes, mid);
         }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ASCII")]
+        public void Mid0002Revision8EarlyLockZeroed()
+        {
+            var package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  161170181190000";
+            var mid = _midInterpreter.Parse<Mid0002>(package);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(0m, mid.OptionalEarlyLock);
+            AssertEqualPackages(package, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ByteArray")]
+        public void Mid0002ByteRevision8EarlyLockZeroed()
+        {
+            var package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  161170181190000";
+            byte[] bytes = GetAsciiBytes(package);
+            var mid = _midInterpreter.Parse<Mid0002>(bytes);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(0m, mid.OptionalEarlyLock);
+            AssertEqualPackages(bytes, mid);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ASCII")]
+        public void Mid0002Revision8EarlyLockBlank()
+        {
+            var package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  16117018119    ";
+            var mid = _midInterpreter.Parse<Mid0002>(package);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(0m, mid.OptionalEarlyLock);
+            // A blank field is packed back as zeroes, so the round trip is not byte-identical.
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 8"), TestCategory("ByteArray")]
+        public void Mid0002ByteRevision8EarlyLockBlank()
+        {
+            var package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  16117018119    ";
+            byte[] bytes = GetAsciiBytes(package);
+            var mid = _midInterpreter.Parse<Mid0002>(bytes);
+
+            Assert.IsFalse(mid.OptionalKeepAlive);
+            Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
+            Assert.AreEqual(0m, mid.OptionalEarlyLock);
+            // A blank field is packed back as zeroes, so the round trip is not byte-identical.
+        }
     }
 }
