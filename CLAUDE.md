@@ -53,7 +53,7 @@ public int CellId { get; set; }
 - One test per revision per input form: `MidNNNNRevisionN` (string, `[TestCategory("Revision N"), TestCategory("ASCII")]`) and `MidNNNNByteRevisionN` (`byte[]`, `ByteArray`).
 - Each test parses a **real package string**, asserts every property, then calls `AssertEqualPackages(pack, mid)` to check the pack round trip reproduces the exact input.
 - Get package strings from the issue or the spec PDF. **Never invent controller data and present it as real.**
-- String packages definitions from each test should be inside the test scope even if they will be duplicated across tests and should be one-lined.
+- String packages definitions from each test should be inside the test scope even if they will be duplicated across tests and should be one-lined string instead of concatenated with `+` or `string.Concat`.
 - Tests run in parallel (4 workers). Don't add shared mutable state.
 
 ## Compatibility rules
