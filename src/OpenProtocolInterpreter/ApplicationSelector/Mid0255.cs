@@ -26,7 +26,7 @@ namespace OpenProtocolInterpreter.ApplicationSelector
         [Int32DataFieldDefinition(revision: 1, field: 1, Index = 20, Size = 2)]
         public int DeviceId { get; set; }
         [EnumCollectionDefinition<LightCommand>(revision: 1, field: 2, Index = 24, Size = 8)]
-        public List<LightCommand> RedLights { get; set; }
+        public List<LightCommand> RedLights { get; set; } = [];
 
         public Mid0255() : this(new Header()
         {
@@ -39,7 +39,18 @@ namespace OpenProtocolInterpreter.ApplicationSelector
 
         public Mid0255(Header header) : base(header)
         {
+        }
+
+        public override string Pack()
+        {
             RedLights ??= [];
+            return base.Pack();
+        }
+
+        public override Mid Parse(ReadOnlySpan<char> package)
+        {
+            RedLights ??= [];
+            return base.Parse(package);
         }
     }
 }

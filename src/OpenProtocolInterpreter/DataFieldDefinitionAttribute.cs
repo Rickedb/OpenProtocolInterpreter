@@ -312,9 +312,21 @@ namespace OpenProtocolInterpreter
 
         private static string PackEnums(char paddingChar, int size, PaddingOrientation orientation, List<T> list)
         {
-            var builder = new StringBuilder(list.Count);
-            foreach (var e in list)
-                builder.Append(OpenProtocolConvert.ToString((int)(object)e));
+            var builder = new StringBuilder(size);
+            if (list != null)
+            {
+                foreach (var e in list)
+                {
+                    if (builder.Length >= size)
+                        break;
+
+                    builder.Append(OpenProtocolConvert.ToString((int)(object)e));
+                }
+            }
+
+            // One enum value is expected for each position, so missing positions are packed as 0 (first/default value)
+            while (builder.Length < size)
+                builder.Append('0');
 
             return builder.ToString();
         }

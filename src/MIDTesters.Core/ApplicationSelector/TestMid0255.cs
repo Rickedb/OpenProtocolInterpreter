@@ -70,5 +70,57 @@ namespace MIDTesters.ApplicationSelector
                 }
             }, true);
         }
+
+        [TestMethod]
+        [TestCategory("Revision 1"), TestCategory("Pack")]
+        public void Mid0255PackRevision1FewerThanEightLightsPadsWithOff()
+        {
+            string package = "00340255001         01010212000000";
+
+            var mid = new Mid0255()
+            {
+                DeviceId = 1,
+                RedLights = new List<LightCommand>() { LightCommand.Steady, LightCommand.Flashing }
+            };
+
+            Assert.AreEqual(package, mid.Pack());
+            var parsed = _midInterpreter.Parse<Mid0255>(package);
+            Assert.AreEqual(1, parsed.DeviceId);
+            Assert.AreEqual(8, parsed.RedLights.Count);
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 1"), TestCategory("Pack")]
+        public void Mid0255PackRevision1MoreThanEightLightsKeepsFirstEight()
+        {
+            string package = "00340255001         01010222222222";
+
+            var mid = new Mid0255()
+            {
+                DeviceId = 1,
+                RedLights = new List<LightCommand>()
+                {
+                    LightCommand.Flashing, LightCommand.Flashing, LightCommand.Flashing, LightCommand.Flashing, LightCommand.Flashing,
+                    LightCommand.Flashing, LightCommand.Flashing, LightCommand.Flashing, LightCommand.Flashing, LightCommand.Flashing
+                }
+            };
+
+            Assert.AreEqual(package, mid.Pack());
+        }
+
+        [TestMethod]
+        [TestCategory("Revision 1"), TestCategory("Pack")]
+        public void Mid0255PackRevision1NullLightsPacksAllOff()
+        {
+            string package = "00340255001         01010200000000";
+
+            var mid = new Mid0255()
+            {
+                DeviceId = 1,
+                RedLights = null
+            };
+
+            Assert.AreEqual(package, mid.Pack());
+        }
     }
 }
