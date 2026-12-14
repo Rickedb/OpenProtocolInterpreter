@@ -434,9 +434,7 @@ namespace MIDTesters.Communication
         }
 
         // Built from the specification (R 2.20.1, tables 17-20; 233 bytes, early lock "0025" = 2.5 s), not captured from a controller.
-        private const string Mid0002Revision8Package = "02330002008         010001020103Controller               04ACT05" +
-            "2.20.1             06" + "1.0                07" + "1.0                08RBU                     09" +
-            "0123456789" + "10001" + "11001" + "120" + "130" + "140000000001" + "15Station                  16" + "1" + "170" + "181" + "190025";
+        private const string Mid0002Revision8Package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  161170181190025";
 
         [TestMethod]
         [TestCategory("Revision 8"), TestCategory("ASCII")]
