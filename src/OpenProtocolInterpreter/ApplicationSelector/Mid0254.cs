@@ -44,5 +44,17 @@ namespace OpenProtocolInterpreter.ApplicationSelector
         public Mid0254(Header header) : base(header)
         {
         }
+
+        public override string Pack()
+        {
+            GreenLights ??= [];
+            return base.Pack();
+        }
+
+        public override Mid Parse(ReadOnlySpan<char> package)
+        {
+            GreenLights ??= [];
+            return base.Parse(package);
+        }
     }
 }
