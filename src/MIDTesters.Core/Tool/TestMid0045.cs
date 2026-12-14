@@ -94,7 +94,7 @@ namespace MIDTesters.Tool
         [TestCategory("Revision 3"), TestCategory("ASCII")]
         public void Mid0045Revision3()
         {
-            string package = "00500045003         01102000150030204000001234505" + "1";
+            string package = "00500045003         011020001500302040000012345051";
             var mid = _midInterpreter.Parse<Mid0045>(package);
 
             Assert.AreEqual(CalibrationUnit.Nm, mid.CalibrationValueUnit);
@@ -109,7 +109,7 @@ namespace MIDTesters.Tool
         [TestCategory("Revision 3"), TestCategory("ByteArray")]
         public void Mid0045ByteRevision3()
         {
-            string package = "00500045003         01102000150030204000001234505" + "1";
+            string package = "00500045003         011020001500302040000012345051";
             byte[] bytes = GetAsciiBytes(package);
             var mid = _midInterpreter.Parse<Mid0045>(bytes);
 
@@ -126,13 +126,13 @@ namespace MIDTesters.Tool
         public void Mid0045Revision3LargeExtendedCalibrationValue()
         {
             // 2147483648 / 10 000 does not fit in Int32; max is 999999.9999
-            string package = "00500045003         01102000150030204214748364805" + "1";
+            string package = "00500045003         011020001500302042147483648051";
             var mid = _midInterpreter.Parse<Mid0045>(package);
 
             Assert.AreEqual(214748.3648m, mid.ExtendedCalibrationValue);
             AssertEqualPackages(package, mid);
 
-            string maxPackage = "00500045003         01102000150030204999999999905" + "1";
+            string maxPackage = "00500045003         011020001500302049999999999051";
             var max = _midInterpreter.Parse<Mid0045>(maxPackage);
             Assert.AreEqual(999999.9999m, max.ExtendedCalibrationValue);
             AssertEqualPackages(maxPackage, max);
@@ -142,7 +142,7 @@ namespace MIDTesters.Tool
         [TestCategory("Revision 3"), TestCategory("Pack")]
         public void Mid0045PackRevision3()
         {
-            string package = "00500045003         01102000150030204000001234505" + "1";
+            string package = "00500045003         011020001500302040000012345051";
 
             AssertBuildAndParse(package, new Mid0045(3)
             {
