@@ -434,26 +434,26 @@ namespace MIDTesters.Communication
         }
 
         // Built from the specification (R 2.20.1, tables 17-20; 233 bytes, early lock "0025" = 2.5 s), not captured from a controller.
-        private const string Mid0002Revision8Package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  161170181190025";
-
         [TestMethod]
         [TestCategory("Revision 8"), TestCategory("ASCII")]
         public void Mid0002Revision8()
         {
-            var mid = _midInterpreter.Parse<Mid0002>(Mid0002Revision8Package);
+            var package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  161170181190025";
+            var mid = _midInterpreter.Parse<Mid0002>(package);
 
-            Assert.AreEqual(233, Mid0002Revision8Package.Length);
+            Assert.AreEqual(233, package.Length);
             Assert.IsFalse(mid.OptionalKeepAlive);
             Assert.IsTrue(mid.OptionalToolLockAtDisconnection);
             Assert.AreEqual(2.5m, mid.OptionalEarlyLock);
-            AssertEqualPackages(Mid0002Revision8Package, mid);
+            AssertEqualPackages(package, mid);
         }
 
         [TestMethod]
         [TestCategory("Revision 8"), TestCategory("ByteArray")]
         public void Mid0002ByteRevision8()
         {
-            byte[] bytes = GetAsciiBytes(Mid0002Revision8Package);
+            var package = "02330002008         010001020103Controller               04ACT052.20.1             061.0                071.0                08RBU                     090123456789100011100112013014000000000115Station                  161170181190025";
+            byte[] bytes = GetAsciiBytes(package);
             var mid = _midInterpreter.Parse<Mid0002>(bytes);
 
             Assert.IsFalse(mid.OptionalKeepAlive);
