@@ -119,7 +119,7 @@ namespace OpenProtocolInterpreter
         public static string TruncatedDecimalToString(decimal value, int decimalDigits)
         {
             var decimals = (decimal)Math.Pow(10, decimalDigits);
-            int convertedValue = (int)(Math.Round(value, 2) * decimals);
+            long convertedValue = (long)(Math.Round(value, decimalDigits) * decimals);
             return convertedValue.ToString();
         }
 
@@ -148,8 +148,8 @@ namespace OpenProtocolInterpreter
         public static decimal ToTruncatedDecimal(ReadOnlySpan<char> value, int decimalDigits)
         {
             var decimals = (decimal)Math.Pow(10, decimalDigits);
-            int intValue = ToInt32(value);
-            return intValue / decimals;
+            long longValue = ToInt64(value);
+            return longValue / decimals;
         }
 
         public static string ToString(int value)
