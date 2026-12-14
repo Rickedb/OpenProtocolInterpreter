@@ -306,7 +306,8 @@ namespace OpenProtocolInterpreter
             return new DataField<List<T>>(Field, index, Size, HasPrefix)
             {
                 DefaultConverter = PackEnums,
-                DefaultParser = ParseEnums
+                DefaultParser = ParseEnums,
+                PackNullBackingValue = true
             }.Bind(owner, propertyInfo);
         }
 

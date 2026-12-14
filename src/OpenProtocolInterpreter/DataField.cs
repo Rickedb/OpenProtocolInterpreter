@@ -247,7 +247,17 @@ namespace OpenProtocolInterpreter
                 var value = DefaultConverter(PaddingChar, Size, PaddingOrientation, BackingPropertyConverter(backingValue));
                 base.SetValue(value);
             }
+            else if (backingValue == null && PackNullBackingValue)
+            {
+                var value = DefaultConverter(PaddingChar, Size, PaddingOrientation, default);
+                base.SetValue(value);
+            }
         }
+
+        /// <summary>
+        /// When true, a null backing property is still packed through <see cref="DefaultConverter"/> (which must accept null).
+        /// </summary>
+        internal bool PackNullBackingValue { get; set; }
 
         public override void SetValue(string value)
         {
