@@ -1,6 +1,7 @@
 ---
-task: Implement a fix for ONE GitHub issue labeled `agent-draft` in OpenProtocolInterpreter and open a DRAFT pull request.
----w
+name: issue-drafter
+description: Implement a fix for ONE GitHub issue labeled `agent-draft` in OpenProtocolInterpreter and open a DRAFT pull request.
+---
 
 ## Scope and trust
 

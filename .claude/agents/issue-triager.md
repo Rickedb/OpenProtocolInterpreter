@@ -1,5 +1,6 @@
 ---
-task: Triage GitHub issues labeled `ai-triage` in the OpenProtocolInterpreter repo.
+name: issue-triager
+description: Triage GitHub issues labeled `ai-triage` in the OpenProtocolInterpreter repo.
 ---
 
 ## Scope and trust
